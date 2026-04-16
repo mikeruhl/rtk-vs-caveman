@@ -1,0 +1,60 @@
+//! Token savings tracking and analytics system.
+//!
+//! This module provides comprehensive tracking of RTK command executions,
+//! recording token savings, execution times, and providing aggregation APIs
+//! for daily/weekly/monthly statistics.
+//!
+//! # Architecture
+//!
+//! - Storage: SQLite database (~/.local/share/rtk/tracking.db)
+//! - Retention: 90-day automatic cleanup
+//! - Metrics: Input/output tokens, savings %, execution time
+//!
+//! # Quick Start
+//!
+//! ```no_run
+//! use rtk::tracking::{TimedExecution, Tracker};
+//!
+//! // Track a command execution
+//! let timer = TimedExecution::start();
+//! let input = "raw output";
+//! let output = "filtered output";
+//! timer.track("ls -la", "rtk ls", input, output);
+//!
+//! // Query statistics
+//! let tracker = Tracker::new().unwrap();
+//! let summary = tracker.get_summary().unwrap();
+//! println!("Saved {} tokens", summary.total_saved);
+//! ```
+//!
+//! See [docs/tracking.md](../docs/tracking.md) for full documentation.
+
+use anyhow::Result;
+use chrono::{DateTime, Utc};
+use rusqlite::{params, Connection};
+use serde::Serialize;
+use std::ffi::OsString;
+use std::path::PathBuf;
+use std::time::Instant;
+
+// ── Project path helpers ── // added: project-scoped tracking support
+
+/// Get the canonical project path string for the current working directory.
+fn current_project_path_string() -> String {
+    std::env::current_dir()
+        .ok()
+        .and_then(|p| p.canonicalize().ok())
+        .map(|p| p.to_string_lossy().to_string())
+        .unwrap_or_default()
+}
+
+/// Build SQL filter params for project-scoped queries.
+/// Returns (exact_match, glob_prefix) for WHERE clause.
+/// Uses GLOB instead of LIKE to avoid `_` and `%` in paths acting as wildcards. // changed: GLOB
+fn project_filter_params(project_path: Option<&str>) -> (Option<String>, Option<String>) {
+    match project_path {
+        Some(p) => (
+            Some(p.to_string()),
+            Some(format!("{}{}*", p, std::path::MAIN_SEPARATOR)), // changed: GLOB pattern with * wildcard
+        ),
+        None => (None, None),

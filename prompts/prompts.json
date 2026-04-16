@@ -1,0 +1,72 @@
+[
+  {
+    "id": "T01",
+    "name": "git_log_summary",
+    "prompt": "Here is the output of `git log --oneline -20` for a Rust CLI project. Summarize the recent activity — what kinds of changes are being made, who's contributing, and what areas of the codebase are active.",
+    "fixture": "T01_git_log_raw.txt",
+    "category": "summarization"
+  },
+  {
+    "id": "T02",
+    "name": "test_failure_analysis",
+    "prompt": "Here are the test results from `cargo test`. Explain the failures: what's broken, likely root causes, and how to fix each one.",
+    "fixture": "T02_test_output_raw.txt",
+    "category": "debugging"
+  },
+  {
+    "id": "T03",
+    "name": "architecture_explanation",
+    "prompt": "Here is the main entry point (main.rs) of a Rust CLI tool. Explain the architecture: how commands are routed, what design patterns are used, and how the module system is organized.",
+    "fixture": "T03_main_rs_raw.txt",
+    "category": "explanation"
+  },
+  {
+    "id": "T04",
+    "name": "diff_review",
+    "prompt": "Here is a git diff of recent changes. Review the changes: are there any bugs, style issues, or potential problems? What's the purpose of these changes?",
+    "fixture": "T04_git_diff_raw.txt",
+    "category": "code_review"
+  },
+  {
+    "id": "T05",
+    "name": "project_structure",
+    "prompt": "Here is a recursive directory listing of a project's src/ directory. Describe the project structure, identify the main components, and explain how the codebase is organized.",
+    "fixture": "T05_ls_raw.txt",
+    "category": "summarization"
+  },
+  {
+    "id": "T06",
+    "name": "dependency_analysis",
+    "prompt": "Here is the output of `cargo tree` showing all dependencies. Analyze the dependency tree: are there any concerns about dependency bloat, security, or version conflicts?",
+    "fixture": "T06_cargo_tree_raw.txt",
+    "category": "analysis"
+  },
+  {
+    "id": "T07",
+    "name": "linter_explanation",
+    "prompt": "Here is the output of `cargo clippy`. Explain each warning: what the issue is, why it matters, and how to fix it.",
+    "fixture": "T07_clippy_raw.txt",
+    "category": "explanation"
+  },
+  {
+    "id": "T08",
+    "name": "debug_failing_test",
+    "prompt": "Here is the output of a failing test. Debug why it fails: what's the expected vs actual behavior, what are the likely root causes, and how would you fix it?",
+    "fixture": "T08_failing_test_raw.txt",
+    "category": "debugging"
+  },
+  {
+    "id": "T09",
+    "name": "error_log_analysis",
+    "prompt": "Here is an application error log. Analyze it: what happened, what errors occurred, what are the root causes, and what actions should be taken?",
+    "fixture": "T09_error_log_raw.txt",
+    "category": "analysis"
+  },
+  {
+    "id": "T10",
+    "name": "write_test_file",
+    "prompt": "Here is a Rust module that handles token tracking (tracking.rs). Write a comprehensive test module for it covering: database operations, token counting accuracy, edge cases, and error handling.",
+    "fixture": "T10_tracking_rs_raw.txt",
+    "category": "generation"
+  }
+]

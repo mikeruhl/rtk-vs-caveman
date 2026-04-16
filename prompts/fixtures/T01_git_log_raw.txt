@@ -1,0 +1,20 @@
+a699357 Merge pull request #1275 from rtk-ai/release-please--branches--master--components--rtk
+efa8e86 chore(master): release 0.36.0
+314978c Merge pull request #1052 from rtk-ai/develop
+f2985ac Merge pull request #1217 from ousamabenyounes/fix/issue-1215
+1436c2d Merge pull request #1188 from ousamabenyounes/fix/git-push-u-flag-conflict-1086
+8126a20 Merge pull request #1200 from ousamabenyounes/fix/issue-1105
+e3a86a4 Merge pull request #1199 from ousamabenyounes/fix/issue-1101
+9be5cc2 Merge pull request #1239 from KuSh/fix-pnpm-list
+b61f672 Merge pull request #1227 from davidalecrim1/fix/cc-economics-hang
+3223c76 Merge pull request #1172 from iRonin/fix/curl-json-schema-values
+60c8416 Merge pull request #1214 from rtk-ai/fix/permission-compound-allow-escalation
+8f28a05 Merge pull request #1173 from iRonin/fix/hook-auto-allow-bypass
+b41be60 Merge pull request #1072 from rtk-ai/fix/tee-utf8-panic
+0911bb7 Merge pull request #1067 from rtk-ai/fix/security-email
+e09a53e Merge pull request #1181 from rtk-ai/rgpd-telemetry
+24875a2 Merge pull request #798 from mgierok/fix/golangci-lint-run-wrapper-develop
+a9e857e Merge pull request #1036 from s2005/feat/liquibase
+4093d5c Merge pull request #1094 from rtk-ai/docs/windows-instructions
+8735db5 Merge pull request #1017 from rtk-ai/feat/skills-dirs-and-command-hints
+f86c152 Merge pull request #961 from chojs23/fix/invalid-gh-pr-status-json-field

@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# Environment
+.env
+.env.local
+
+# Results (raw data committed, but large files excluded)
+results/raw/*.jsonl
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# RTK telemetry
+*.db
+
+# Checkpoint file (intermediate, final results in run_*.json)
+results/raw/checkpoint.jsonl

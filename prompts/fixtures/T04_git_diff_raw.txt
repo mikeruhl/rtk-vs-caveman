@@ -1,0 +1,200 @@
+diff --git a/.claude/agents/rust-rtk.md b/.claude/agents/rust-rtk.md
+index 8efe67f..dc5b713 100644
+--- a/.claude/agents/rust-rtk.md
++++ b/.claude/agents/rust-rtk.md
+@@ -1,7 +1,7 @@
+ ---
+ name: rust-rtk
+ description: Expert Rust developer for RTK - CLI proxy patterns, filter design, performance optimization
+-model: claude-sonnet-4-5-20250929
++model: sonnet
+ tools: Read, Write, Edit, MultiEdit, Bash, Grep, Glob
+ ---
+ 
+diff --git a/.claude/commands/diagnose.md b/.claude/commands/diagnose.md
+index f914227..78366c8 100644
+--- a/.claude/commands/diagnose.md
++++ b/.claude/commands/diagnose.md
+@@ -199,7 +199,7 @@ options:
+ 
+ ### Fix 1 : Installer RTK localement
+ ```bash
+-cd /Users/florianbruniaux/Sites/rtk-ai/rtk
++# Depuis la racine du repo RTK
+ cargo install --path .
+ # Vérifier installation
+ which rtk && rtk --version
+@@ -345,7 +345,7 @@ chmod +x .claude/hooks/*.sh
+ **Upgrade recommendation**: If running v0.15.x or older, upgrade to v0.16.x:
+ 
+ ```bash
+-cd /Users/florianbruniaux/Sites/rtk-ai/rtk
++# From the RTK repo root
+ git pull origin main
+ cargo install --path . --force
+ rtk --version  # Should show 0.16.x or newer
+diff --git a/.claude/commands/tech/codereview.md b/.claude/commands/tech/codereview.md
+index fb0813f..35e9236 100644
+--- a/.claude/commands/tech/codereview.md
++++ b/.claude/commands/tech/codereview.md
+@@ -1,6 +1,7 @@
+ ---
+ model: sonnet
+ description: RTK Code Review — Review locale pre-PR avec auto-fix
++argument-hint: "[--fix] [file-pattern]"
+ ---
+ 
+ # RTK Code Review
+diff --git a/.claude/commands/tech/remove-worktree.md b/.claude/commands/tech/remove-worktree.md
+index edc5802..90a6363 100644
+--- a/.claude/commands/tech/remove-worktree.md
++++ b/.claude/commands/tech/remove-worktree.md
+@@ -1,6 +1,7 @@
+ ---
+ model: haiku
+ description: Remove a specific worktree (directory + git reference + branch)
++argument-hint: "<branch-name>"
+ ---
+ 
+ # Remove Worktree
+diff --git a/.claude/commands/tech/worktree-status.md b/.claude/commands/tech/worktree-status.md
+index 9b2194e..faa5ca4 100644
+--- a/.claude/commands/tech/worktree-status.md
++++ b/.claude/commands/tech/worktree-status.md
+@@ -1,6 +1,7 @@
+ ---
+ model: haiku
+ description: Worktree Cargo Check Status
++argument-hint: "<branch-name>"
+ ---
+ 
+ # Worktree Status Check
+diff --git a/.claude/commands/tech/worktree.md b/.claude/commands/tech/worktree.md
+index 1f5df7a..69dfc04 100644
+--- a/.claude/commands/tech/worktree.md
++++ b/.claude/commands/tech/worktree.md
+@@ -1,6 +1,7 @@
+ ---
+ model: haiku
+ description: Git Worktree Setup for RTK
++argument-hint: "<branch-name>"
+ ---
+ 
+ # Git Worktree Setup
+diff --git a/.claude/commands/worktree-status.md b/.claude/commands/worktree-status.md
+index fb423f5..0de86d2 100644
+--- a/.claude/commands/worktree-status.md
++++ b/.claude/commands/worktree-status.md
+@@ -1,6 +1,7 @@
+ ---
+ model: haiku
+ description: Check background cargo check status for a git worktree
++argument-hint: "<branch-name>"
+ ---
+ 
+ # Worktree Status Check
+diff --git a/.claude/commands/worktree.md b/.claude/commands/worktree.md
+index 17666b0..eabdff0 100644
+--- a/.claude/commands/worktree.md
++++ b/.claude/commands/worktree.md
+@@ -1,6 +1,7 @@
+ ---
+ model: haiku
+ description: Git Worktree Setup for RTK (Rust project)
++argument-hint: "<branch-name>"
+ ---
+ 
+ # Git Worktree Setup
+diff --git a/.claude/skills/issue-triage/SKILL.md b/.claude/skills/issue-triage/SKILL.md
+index fb798d8..6351677 100644
+--- a/.claude/skills/issue-triage/SKILL.md
++++ b/.claude/skills/issue-triage/SKILL.md
+@@ -162,7 +162,16 @@ Si toujours ambigu, demander à l'utilisateur via `AskUserQuestion`.
+ 
+ Après affichage du tableau de triage, copier dans le presse-papier :
+ ```bash
+-pbcopy <<'EOF'
++# Cross-platform clipboard
++clip() {
++  if command -v pbcopy &>/dev/null; then pbcopy
++  elif command -v xclip &>/dev/null; then xclip -selection clipboard
++  elif command -v wl-copy &>/dev/null; then wl-copy
++  else cat
++  fi
++}
++
++clip <<'EOF'
+ {tableau de triage complet}
+ EOF
+ ```
+diff --git a/.claude/skills/performance.md b/.claude/skills/performance.md
+deleted file mode 100644
+index 30c90b0..0000000
+--- a/.claude/skills/performance.md
++++ /dev/null
+@@ -1,435 +0,0 @@
+----
+-description: CLI performance optimization - startup time, memory usage, token savings benchmarking
+----
+-
+-# Performance Optimization Skill
+-
+-Systematic performance analysis and optimization for RTK CLI tool, focusing on **startup time (<10ms)**, **memory usage (<5MB)**, and **token savings (60-90%)**.
+-
+-## When to Use
+-
+-- **Automatically triggered**: After filter changes, regex modifications, or dependency additions
+-- **Manual invocation**: When performance degradation suspected or before release
+-- **Proactive**: After any code change that could impact startup time or memory
+-
+-## RTK Performance Targets
+-
+-| Metric | Target | Verification Method | Failure Threshold |
+-|--------|--------|---------------------|-------------------|
+-| **Startup time** | <10ms | `hyperfine 'rtk <cmd>'` | >15ms = blocker |
+-| **Memory usage** | <5MB resident | `/usr/bin/time -l rtk <cmd>` (macOS) | >7MB = blocker |
+-| **Token savings** | 60-90% | Tests with `count_tokens()` | <60% = blocker |
+-| **Binary size** | <5MB stripped | `ls -lh target/release/rtk` | >8MB = investigate |
+-
+-## Performance Analysis Workflow
+-
+-### 1. Establish Baseline
+-
+-Before making any changes, capture current performance:
+-
+-```bash
+-# Startup time baseline
+-hyperfine 'rtk git status' --warmup 3 --export-json /tmp/baseline_startup.json
+-
+-# Memory usage baseline (macOS)
+-/usr/bin/time -l rtk git status 2>&1 | grep "maximum resident set size" > /tmp/baseline_memory.txt
+-
+-# Memory usage baseline (Linux)
+-/usr/bin/time -v rtk git status 2>&1 | grep "Maximum resident set size" > /tmp/baseline_memory.txt
+-
+-# Binary size baseline
+-ls -lh target/release/rtk | tee /tmp/baseline_binary_size.txt
+-```
+-
+-### 2. Make Changes
+-
+-Implement optimization or feature changes.
+-
+-### 3. Rebuild and Measure
+-
+-```bash
+-# Rebuild with optimizations
+-cargo build --release
+-
+-# Measure startup time
+-hyperfine 'target/release/rtk git status' --warmup 3 --export-json /tmp/after_startup.json
+-
+-# Measure memory usage
+-/usr/bin/time -l target/release/rtk git status 2>&1 | grep "maximum resident set size" > /tmp/after_memory.txt
+-
+-# Check binary size
+-ls -lh target/release/rtk | tee /tmp/after_binary_size.txt
+-```
+-
+-### 4. Compare Results
+-

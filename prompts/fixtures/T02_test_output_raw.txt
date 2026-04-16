@@ -1,0 +1,71 @@
+running 47 tests
+test cmds::git::tests::test_git_log_format ... ok
+test cmds::git::tests::test_git_status_clean ... ok
+test cmds::git::tests::test_git_status_dirty ... ok
+test cmds::git::tests::test_git_diff_empty ... ok
+test cmds::git::tests::test_git_diff_single_file ... ok
+test cmds::rust::tests::test_cargo_test_all_pass ... ok
+test cmds::rust::tests::test_cargo_test_failures ... ok
+test cmds::rust::tests::test_cargo_build_success ... ok
+test cmds::rust::tests::test_cargo_clippy_clean ... ok
+test cmds::rust::tests::test_cargo_clippy_warnings ... ok
+test cmds::js::tests::test_vitest_all_pass ... ok
+test cmds::js::tests::test_vitest_failures ... FAILED
+test cmds::js::tests::test_pnpm_list ... ok
+test cmds::js::tests::test_npm_install ... ok
+test cmds::python::tests::test_pytest_pass ... ok
+test cmds::python::tests::test_pytest_failures ... ok
+test cmds::python::tests::test_ruff_clean ... ok
+test cmds::system::tests::test_ls_basic ... ok
+test cmds::system::tests::test_ls_recursive ... ok
+test cmds::system::tests::test_read_file ... ok
+test cmds::system::tests::test_grep_matches ... ok
+test cmds::system::tests::test_tree_output ... ok
+test cmds::go::tests::test_go_test_pass ... ok
+test cmds::go::tests::test_go_test_fail ... FAILED
+test cmds::go::tests::test_golangci_lint ... ok
+test cmds::cloud::tests::test_docker_ps ... ok
+test cmds::cloud::tests::test_aws_cli ... ok
+test cmds::dotnet::tests::test_dotnet_build ... ok
+test cmds::dotnet::tests::test_dotnet_test ... ok
+test core::tests::test_tracking_insert ... ok
+test core::tests::test_tracking_query ... ok
+test core::tests::test_config_load ... ok
+test core::tests::test_config_defaults ... ok
+test core::tests::test_strip_ansi ... ok
+test core::tests::test_filter_none ... ok
+test core::tests::test_filter_minimal ... ok
+test core::tests::test_filter_aggressive ... ok
+test core::tests::test_toml_filter_basic ... ok
+test core::tests::test_toml_filter_pipeline ... ok
+test hooks::tests::test_init_creates_hook ... ok
+test hooks::tests::test_rewrite_command ... ok
+test hooks::tests::test_verify_installation ... ok
+test analytics::tests::test_gain_calculation ... ok
+test analytics::tests::test_session_stats ... ok
+test discover::tests::test_discover_commands ... ok
+test learn::tests::test_correction_detection ... ok
+test learn::tests::test_suggestion_format ... ok
+
+failures:
+
+---- cmds::js::tests::test_vitest_failures stdout ----
+thread 'cmds::js::tests::test_vitest_failures' panicked at src/cmds/js/vitest_cmd.rs:142:
+assertion `left == right` failed: Expected failure summary in output
+  left: ""
+ right: "FAIL src/components/Button.test.tsx > Button > should handle click events"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- cmds::go::tests::test_go_test_fail stdout ----
+thread 'cmds::go::tests::test_go_test_fail' panicked at src/cmds/go/go_cmd.rs:89:
+assertion `left == right` failed: Expected failure extraction
+  left: "FAIL TestConnPool (0.02s)\n"
+ right: "FAIL TestConnPool (0.02s)\n    connection_pool_test.go:45: expected pool size 10, got 0\n"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    cmds::js::tests::test_vitest_failures
+    cmds::go::tests::test_go_test_fail
+
+test result: FAILED. 45 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.23s

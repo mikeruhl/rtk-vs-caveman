@@ -1,0 +1,75 @@
+2026-04-14T10:00:01.234Z INFO  [rtk::core::config] Loading config from /home/user/.config/rtk/config.toml
+2026-04-14T10:00:01.235Z INFO  [rtk::core::tracking] Opening database at /home/user/.local/share/rtk/history.db
+2026-04-14T10:00:01.240Z DEBUG [rtk::core::tracking] Database schema version: 3
+2026-04-14T10:00:01.241Z INFO  [rtk::hooks::init] Checking hook installation status
+2026-04-14T10:00:01.242Z WARN  [rtk::hooks::init] Hook file exists but version mismatch: installed=0.34.0, current=0.36.0
+2026-04-14T10:00:01.243Z INFO  [rtk::cmds::git::git] Executing: git status --porcelain
+2026-04-14T10:00:01.312Z DEBUG [rtk::cmds::git::git] Raw output: 42 lines, 1,847 bytes
+2026-04-14T10:00:01.313Z DEBUG [rtk::core::filter] Applying filter: git_status
+2026-04-14T10:00:01.314Z INFO  [rtk::core::tracking] Tracked: git status | 1847 -> 312 bytes | 83% savings
+2026-04-14T10:00:02.001Z INFO  [rtk::cmds::rust::cargo_cmd] Executing: cargo test --all
+2026-04-14T10:00:15.445Z DEBUG [rtk::cmds::rust::runner] Raw test output: 234 lines, 12,445 bytes
+2026-04-14T10:00:15.446Z ERROR [rtk::cmds::rust::runner] Test execution failed with exit code 101
+2026-04-14T10:00:15.447Z DEBUG [rtk::core::filter] Applying filter: cargo_test
+2026-04-14T10:00:15.448Z DEBUG [rtk::core::filter] Filter extracted: 2 failures, 45 passes
+2026-04-14T10:00:15.449Z INFO  [rtk::core::tracking] Tracked: cargo test | 12445 -> 856 bytes | 93% savings
+2026-04-14T10:00:15.450Z WARN  [rtk::core::tee] Saving raw output to tee file (test failure detected)
+2026-04-14T10:00:15.451Z DEBUG [rtk::core::tee] Tee file: /home/user/.local/share/rtk/tee/cargo_test_20260414_100015.txt
+2026-04-14T10:00:16.100Z INFO  [rtk::cmds::js::vitest_cmd] Executing: npx vitest run
+2026-04-14T10:00:28.334Z ERROR [rtk::cmds::js::vitest_cmd] Vitest execution failed with exit code 1
+2026-04-14T10:00:28.335Z DEBUG [rtk::core::filter] Applying filter: vitest
+2026-04-14T10:00:28.336Z ERROR [rtk::core::filter] Filter parse error: unexpected JSON structure in vitest output
+2026-04-14T10:00:28.336Z WARN  [rtk::core::filter] Falling back to raw output (filter failed)
+2026-04-14T10:00:28.337Z INFO  [rtk::core::tracking] Tracked: vitest run | 8923 -> 8923 bytes | 0% savings (fallback)
+2026-04-14T10:00:28.338Z DEBUG [rtk::core::tee] Tee file: /home/user/.local/share/rtk/tee/vitest_20260414_100028.txt
+2026-04-14T10:00:30.001Z INFO  [rtk::cmds::git::git] Executing: git diff HEAD~3
+2026-04-14T10:00:30.089Z DEBUG [rtk::cmds::git::git] Raw output: 523 lines, 28,901 bytes
+2026-04-14T10:00:30.090Z DEBUG [rtk::core::filter] Applying filter: git_diff
+2026-04-14T10:00:30.091Z INFO  [rtk::core::tracking] Tracked: git diff | 28901 -> 4335 bytes | 85% savings
+2026-04-14T10:00:31.200Z INFO  [rtk::cmds::system::grep_cmd] Executing: grep -rn "TODO" src/
+2026-04-14T10:00:31.456Z DEBUG [rtk::cmds::system::grep_cmd] Raw output: 89 lines, 4,567 bytes
+2026-04-14T10:00:31.457Z DEBUG [rtk::core::filter] Applying filter: grep
+2026-04-14T10:00:31.458Z DEBUG [rtk::core::filter] Truncating grep results: 89 -> 25 (max_per_file limit)
+2026-04-14T10:00:31.459Z INFO  [rtk::core::tracking] Tracked: grep | 4567 -> 1245 bytes | 73% savings
+2026-04-14T10:00:32.500Z INFO  [rtk::cmds::system::ls] Executing: ls -la src/
+2026-04-14T10:00:32.534Z DEBUG [rtk::cmds::system::ls] Raw output: 15 lines, 892 bytes
+2026-04-14T10:00:32.535Z DEBUG [rtk::core::filter] Applying filter: ls
+2026-04-14T10:00:32.536Z INFO  [rtk::core::tracking] Tracked: ls | 892 -> 234 bytes | 74% savings
+2026-04-14T10:00:33.100Z ERROR [rtk::core::tracking] Database write failed: disk I/O error
+2026-04-14T10:00:33.101Z ERROR [rtk::core::tracking] SQLite error: database is locked (another rtk process?)
+2026-04-14T10:00:33.102Z WARN  [rtk::core::tracking] Retrying database write (attempt 2/3)
+2026-04-14T10:00:33.603Z WARN  [rtk::core::tracking] Retrying database write (attempt 3/3)
+2026-04-14T10:00:34.104Z ERROR [rtk::core::tracking] All retry attempts failed. Metrics for this command will be lost.
+2026-04-14T10:00:34.105Z WARN  [rtk::core::tracking] This typically happens when multiple rtk processes write simultaneously
+2026-04-14T10:00:34.106Z WARN  [rtk::core::tracking] Consider setting `database_path` in config to use a separate database per project
+2026-04-14T10:00:35.001Z INFO  [rtk::cmds::cloud::container] Executing: docker ps --format "table {{.Names}}\t{{.Status}}\t{{.Ports}}"
+2026-04-14T10:00:35.234Z DEBUG [rtk::cmds::cloud::container] Raw output: 8 lines, 1,234 bytes
+2026-04-14T10:00:35.235Z DEBUG [rtk::core::filter] Applying filter: docker_ps
+2026-04-14T10:00:35.236Z INFO  [rtk::core::tracking] Tracked: docker ps | 1234 -> 456 bytes | 63% savings
+2026-04-14T10:00:36.500Z INFO  [rtk::analytics::gain] Generating gain report
+2026-04-14T10:00:36.501Z INFO  [rtk::analytics::gain] Period: last 24 hours
+2026-04-14T10:00:36.567Z INFO  [rtk::analytics::gain] Total commands: 127
+2026-04-14T10:00:36.568Z INFO  [rtk::analytics::gain] Total input tokens: 94,200
+2026-04-14T10:00:36.569Z INFO  [rtk::analytics::gain] Total output tokens: 23,100
+2026-04-14T10:00:36.570Z INFO  [rtk::analytics::gain] Total savings: 71,100 tokens (75.5%)
+2026-04-14T10:00:36.571Z INFO  [rtk::analytics::gain] Estimated cost savings: $0.21 (at $3/M input tokens)
+2026-04-14T10:00:37.001Z INFO  [rtk::core::telemetry] Telemetry check: last sent 22h ago (threshold: 23h)
+2026-04-14T10:00:37.002Z DEBUG [rtk::core::telemetry] Skipping telemetry (too recent)
+2026-04-14T10:00:38.100Z WARN  [rtk::hooks::hook_check] Hook version mismatch detected
+2026-04-14T10:00:38.101Z WARN  [rtk::hooks::hook_check] Installed: 0.34.0, Current: 0.36.0
+2026-04-14T10:00:38.102Z WARN  [rtk::hooks::hook_check] Run `rtk init -g` to update hooks
+2026-04-14T10:00:39.001Z INFO  [rtk::cmds::python::pytest_cmd] Executing: pytest tests/ -v
+2026-04-14T10:00:45.678Z DEBUG [rtk::cmds::python::pytest_cmd] Raw output: 156 lines, 8,901 bytes
+2026-04-14T10:00:45.679Z DEBUG [rtk::core::filter] Applying filter: pytest
+2026-04-14T10:00:45.680Z DEBUG [rtk::core::filter] State machine: COLLECTING -> PASSED (134 tests)
+2026-04-14T10:00:45.681Z DEBUG [rtk::core::filter] State machine: COLLECTING -> FAILED (2 tests)
+2026-04-14T10:00:45.682Z INFO  [rtk::core::tracking] Tracked: pytest | 8901 -> 567 bytes | 94% savings
+2026-04-14T10:00:46.200Z INFO  [rtk::cmds::js::pnpm_cmd] Executing: pnpm list
+2026-04-14T10:00:46.890Z DEBUG [rtk::cmds::js::pnpm_cmd] Raw output: 234 lines, 12,345 bytes
+2026-04-14T10:00:46.891Z DEBUG [rtk::core::filter] Applying filter: pnpm_list
+2026-04-14T10:00:46.892Z INFO  [rtk::core::tracking] Tracked: pnpm list | 12345 -> 2345 bytes | 81% savings
+2026-04-14T10:00:47.500Z ERROR [rtk::cmds::cloud::curl_cmd] Connection refused: http://localhost:3000/api/health
+2026-04-14T10:00:47.501Z ERROR [rtk::cmds::cloud::curl_cmd] curl: (7) Failed to connect to localhost port 3000 after 0 ms: Connection refused
+2026-04-14T10:00:47.502Z WARN  [rtk::cmds::cloud::curl_cmd] Passing through raw error (no filtering on connection errors)
+2026-04-14T10:00:48.001Z INFO  [rtk] Session complete. 12 commands processed.
+2026-04-14T10:00:48.002Z INFO  [rtk] Session savings: 78,123 input tokens -> 18,456 output tokens (76.4%)

@@ -1,0 +1,79 @@
+[
+  {
+    "comparison": "RTK standard vs Control",
+    "n": 10,
+    "mean_diff_tokens": 705.6,
+    "wilcoxon_stat": 10.0,
+    "p_value": 0.084,
+    "cohens_d": 0.75,
+    "significant": "False",
+    "p_bonferroni": 0.588,
+    "significant_corrected": false
+  },
+  {
+    "comparison": "RTK ultra vs Control",
+    "n": 10,
+    "mean_diff_tokens": 1250.0,
+    "wilcoxon_stat": 1.0,
+    "p_value": 0.0039,
+    "cohens_d": 1.07,
+    "significant": "True",
+    "p_bonferroni": 0.0273,
+    "significant_corrected": true
+  },
+  {
+    "comparison": "Caveman full vs Terse-only (honest delta)",
+    "n": 10,
+    "mean_diff_tokens": -786.4,
+    "wilcoxon_stat": 0.0,
+    "p_value": 0.002,
+    "cohens_d": -2.7,
+    "significant": "True",
+    "p_bonferroni": 0.014,
+    "significant_corrected": true
+  },
+  {
+    "comparison": "Caveman ultra vs Terse-only",
+    "n": 10,
+    "mean_diff_tokens": -862.9,
+    "wilcoxon_stat": 0.0,
+    "p_value": 0.002,
+    "cohens_d": -3.3,
+    "significant": "True",
+    "p_bonferroni": 0.014,
+    "significant_corrected": true
+  },
+  {
+    "comparison": "Caveman lite vs Terse-only",
+    "n": 10,
+    "mean_diff_tokens": -839.5,
+    "wilcoxon_stat": 0.0,
+    "p_value": 0.002,
+    "cohens_d": -3.34,
+    "significant": "True",
+    "p_bonferroni": 0.014,
+    "significant_corrected": true
+  },
+  {
+    "comparison": "RTK+Caveman full vs Control",
+    "n": 10,
+    "mean_diff_tokens": 265.9,
+    "wilcoxon_stat": 20.0,
+    "p_value": 0.4922,
+    "cohens_d": 0.24,
+    "significant": "False",
+    "p_bonferroni": 1.0,
+    "significant_corrected": false
+  },
+  {
+    "comparison": "RTK ultra+Caveman ultra vs Control",
+    "n": 10,
+    "mean_diff_tokens": 764.5,
+    "wilcoxon_stat": 16.0,
+    "p_value": 0.2754,
+    "cohens_d": 0.55,
+    "significant": "False",
+    "p_bonferroni": 1.0,
+    "significant_corrected": false
+  }
+]

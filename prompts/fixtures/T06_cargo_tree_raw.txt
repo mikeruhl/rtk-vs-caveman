@@ -1,0 +1,155 @@
+rtk v0.36.0 (C:\Users\MiRuh\source\claude-stuff\rtk-vs-caveman\rtk)
+├── anyhow v1.0.95
+├── chrono v0.4.39
+│   ├── iana-time-zone v0.1.61
+│   │   └── windows-core v0.52.0
+│   │       └── windows-targets v0.52.6
+│   │           └── windows_x86_64_msvc v0.52.6
+│   ├── num-traits v0.2.19
+│   │   [build-dependencies]
+│   │   └── autocfg v1.4.0
+│   └── windows-link v0.1.1
+├── clap v4.5.35
+│   ├── clap_builder v4.5.35
+│   │   ├── anstream v0.6.18
+│   │   │   ├── anstyle v1.0.10
+│   │   │   ├── anstyle-parse v0.2.6
+│   │   │   │   └── utf8parse v0.2.2
+│   │   │   ├── anstyle-query v1.1.2
+│   │   │   │   └── windows-sys v0.59.0
+│   │   │   │       └── windows-targets v0.52.6 (*)
+│   │   │   ├── anstyle-wincon v3.0.7
+│   │   │   │   ├── anstyle v1.0.10
+│   │   │   │   └── windows-sys v0.59.0 (*)
+│   │   │   └── colorchoice v1.0.3
+│   │   ├── anstyle v1.0.10
+│   │   ├── clap_lex v0.7.4
+│   │   └── strsim v0.11.1
+│   └── clap_derive v4.5.35
+│       ├── heck v0.5.0
+│       ├── proc-macro2 v1.0.94
+│       │   └── unicode-ident v1.0.18
+│       ├── quote v1.0.39
+│       │   └── proc-macro2 v1.0.94 (*)
+│       └── syn v2.0.100
+│           ├── proc-macro2 v1.0.94 (*)
+│           ├── quote v1.0.39 (*)
+│           └── unicode-ident v1.0.18
+├── colored v3.0.0
+│   ├── windows-sys v0.59.0 (*)
+│   └── lazy_static v1.5.0
+├── dirs v6.0.0
+│   └── dirs-sys v0.5.0
+│       └── windows-sys v0.59.0 (*)
+├── glob v0.3.2
+├── lazy_static v1.5.0
+├── quick-xml v0.37.4
+│   └── memchr v2.7.4
+├── regex v1.11.1
+│   ├── aho-corasick v1.1.3
+│   │   └── memchr v2.7.4
+│   ├── memchr v2.7.4
+│   ├── regex-automata v0.4.9
+│   │   ├── aho-corasick v1.1.3 (*)
+│   │   ├── memchr v2.7.4
+│   │   └── regex-syntax v0.8.5
+│   └── regex-syntax v0.8.5
+├── reqwest v0.12.15
+│   ├── base64 v0.22.1
+│   ├── bytes v1.10.0
+│   ├── http v1.2.0
+│   │   ├── bytes v1.10.0
+│   │   ├── fnv v1.0.7
+│   │   └── itoa v1.0.14
+│   ├── serde v1.0.219
+│   ├── serde_json v1.0.140
+│   │   ├── itoa v1.0.14
+│   │   ├── memchr v2.7.4
+│   │   ├── ryu v1.0.19
+│   │   └── serde v1.0.219
+│   └── url v2.5.4
+│       ├── form_urlencoded v1.2.1
+│       │   └── percent-encoding v2.3.1
+│       ├── idna v1.0.3
+│       │   ├── smallvec v1.14.0
+│       │   └── utf8_iter v1.0.4
+│       └── percent-encoding v2.3.1
+├── rusqlite v0.32.1
+│   ├── bitflags v2.8.0
+│   ├── fallible-iterator v0.3.0
+│   ├── fallible-streaming-iterator v0.1.9
+│   ├── hashlink v0.9.1
+│   │   └── hashbrown v0.14.5
+│   └── libsqlite3-sys v0.30.1
+│       [build-dependencies]
+│       ├── cc v1.2.13
+│       │   └── shlex v1.3.0
+│       ├── pkg-config v0.3.31
+│       └── vcpkg v0.2.15
+├── serde v1.0.219
+│   └── serde_derive v1.0.219
+│       ├── proc-macro2 v1.0.94 (*)
+│       ├── quote v1.0.39 (*)
+│       └── syn v2.0.100 (*)
+├── serde_json v1.0.140 (*)
+├── sha2 v0.10.9
+│   ├── cfg-if v1.0.0
+│   ├── cpufeatures v0.2.17
+│   └── digest v0.10.7
+│       ├── block-buffer v0.10.4
+│       │   └── generic-array v0.14.7
+│       │       └── typenum v1.18.0
+│       ├── crypto-common v0.1.6
+│       │   ├── generic-array v0.14.7 (*)
+│       │   └── typenum v1.18.0
+│       └── subtle v2.6.1
+├── strip-ansi-escapes v0.2.1
+│   └── vte v0.11.1
+│       ├── utf8parse v0.2.2
+│       └── vte_generate_state_changes v0.1.2
+│           └── proc-macro2 v1.0.94 (*)
+├── tempfile v3.16.0
+│   ├── cfg-if v1.0.0
+│   ├── fastrand v2.3.0
+│   ├── getrandom v0.3.1
+│   │   ├── cfg-if v1.0.0
+│   │   └── windows-targets v0.52.6 (*)
+│   └── windows-sys v0.59.0 (*)
+├── toml v0.8.21
+│   ├── serde v1.0.219 (*)
+│   ├── serde_spanned v0.6.8
+│   │   └── serde v1.0.219 (*)
+│   ├── toml_datetime v0.6.8
+│   │   └── serde v1.0.219 (*)
+│   └── toml_edit v0.22.26
+│       ├── indexmap v2.7.0
+│       │   ├── equivalent v1.0.2
+│       │   └── hashbrown v0.15.2
+│       ├── serde v1.0.219 (*)
+│       ├── serde_spanned v0.6.8 (*)
+│       ├── toml_datetime v0.6.8 (*)
+│       └── winnow v0.7.3
+├── uuid v1.16.0
+│   └── getrandom v0.3.1 (*)
+└── walkdir v2.5.0
+    └── same-file v1.0.6
+[dev-dependencies]
+├── assert_cmd v2.0.16
+│   ├── anstyle v1.0.10
+│   ├── bstr v1.12.0
+│   │   ├── memchr v2.7.4
+│   │   └── serde v1.0.219 (*)
+│   ├── doc-comment v0.3.3
+│   └── predicates v3.1.3
+│       ├── predicates-core v1.0.9
+│       └── regex v1.11.1 (*)
+├── insta v1.42.1
+│   ├── console v0.15.10
+│   │   ├── encode_unicode v1.0.0
+│   │   ├── libc v0.2.171
+│   │   └── windows-sys v0.59.0 (*)
+│   ├── lazy_static v1.5.0
+│   ├── linked-hash-map v0.5.6
+│   └── similar v2.7.0
+├── predicates v3.1.3 (*)
+└── tempfile v3.16.0 (*)

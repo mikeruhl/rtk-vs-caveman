@@ -1,0 +1,65 @@
+warning: unused import: `std::collections::HashMap`
+ --> src/cmds/js/vitest_cmd.rs:3:5
+  |
+3 | use std::collections::HashMap;
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` on by default
+
+warning: this `if let` can be collapsed into the outer `if let`
+  --> src/cmds/git/git.rs:156:9
+   |
+156| /         if let Some(ref output) = filtered {
+157| |             if let Some(stats) = extract_stats(output) {
+158| |                 println!("{}", stats);
+159| |             }
+160| |         }
+   | |_________^
+   |
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/master/index.html#collapsible_if
+   = note: `#[warn(clippy::collapsible_if)]` on by default
+
+warning: redundant clone
+  --> src/core/tracking.rs:89:34
+   |
+89 |     let db_path = get_db_path()?.clone();
+   |                                  ^^^^^^^^ help: remove this
+   |
+   = note: `#[warn(clippy::redundant_clone)]` on by default
+
+warning: this expression creates a reference which is immediately dereferenced by the compiler
+  --> src/cmds/python/ruff_cmd.rs:45:28
+   |
+45 |     let lines: Vec<&str> = (&output).lines().collect();
+   |                            ^^^^^^^^^ help: change this to: `output`
+   |
+   = note: `#[warn(clippy::needless_borrow)]` on by default
+
+warning: use of `format!` to build up a string from an iterator
+  --> src/cmds/system/ls.rs:78:5
+   |
+78 | /     entries
+79 | |         .iter()
+80 | |         .map(|e| format!("{}\n", e))
+81 | |         .collect::<String>()
+   | |_____________________________^
+   |
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/master/index.html#format_collect
+   = note: `#[warn(clippy::format_collect)]` on by default
+help: try using `join` instead
+   |
+78 ~     entries
+79 ~         .iter()
+80 ~         .join("\n")
+   |
+
+warning: called `.nth(0)` on a `std::iter::Iterator`, when `.next()` is equivalent
+  --> src/cmds/cloud/container.rs:34:17
+   |
+34 |     let first = headers.lines().nth(0);
+   |                 ^^^^^^^^^^^^^^^^^^^^^^ help: try calling `.next()` instead of `.nth(0)`: `headers.lines().next()`
+   |
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/master/index.html#iter_nth_zero
+   = note: `#[warn(clippy::iter_nth_zero)]` on by default
+
+warning: 6 warnings emitted

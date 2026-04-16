@@ -1,0 +1,6 @@
+[submodule "rtk"]
+	path = rtk
+	url = https://github.com/rtk-ai/rtk.git
+[submodule "caveman"]
+	path = caveman
+	url = https://github.com/JuliusBrussee/caveman.git

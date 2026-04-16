@@ -1,0 +1,38 @@
+running 1 test
+test cmds::rust::tests::test_cargo_build_incremental ... FAILED
+
+failures:
+
+---- cmds::rust::tests::test_cargo_build_incremental stdout ----
+thread 'cmds::rust::tests::test_cargo_build_incremental' panicked at src/cmds/rust/cargo_cmd.rs:234:9:
+assertion `left == right` failed: Incremental build should detect unchanged files
+
+  left: BuildResult { compiled: 47, unchanged: 0, warnings: 2, errors: 0, duration_secs: 12.4 }
+ right: BuildResult { compiled: 3, unchanged: 44, warnings: 2, errors: 0, duration_secs: 2.1 }
+
+Build output:
+   Compiling rtk v0.36.0
+   Compiling anyhow v1.0.95
+   Compiling clap v4.5.35
+   ... (44 more crates)
+   Compiling rtk v0.36.0
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 12.4s
+
+Expected: Only 3 crates recompiled (rtk + 2 changed deps)
+Actual: All 47 crates recompiled (incremental cache miss)
+
+Possible causes:
+1. CARGO_INCREMENTAL=0 set in environment
+2. target/ directory was cleaned between runs
+3. Rust toolchain version changed since last build
+4. build.rs modified, triggering full rebuild
+
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    cmds::rust::tests::test_cargo_build_incremental
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 46 filtered out; finished in 12.45s
+
+error: test failed, to rerun pass `--lib`
